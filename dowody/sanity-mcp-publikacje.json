@@ -1,0 +1,20 @@
+{
+  "dataUTC": "2026-12-04",
+  "źródło": "autoryzowany Sanity MCP; rzeczywiste zapisy i odczyty Content Lake",
+  "projekt": "4215nmpp",
+  "zbiór": "crochet-demo",
+  "utworzenieZbioruUTC": "2026-12-04T13:14:50.581Z",
+  "aclModePoUtworzeniuIPonownymListDatasets": "private",
+  "dokument": "crochet-portfolio.demo.oat-scarf.v1",
+  "typ": "crochetPortfolioDemo",
+  "początkowaLiczbaKolizjiIdSzkicówIWersji": 0,
+  "operacje": ["create_dataset(private)", "list_datasets", "get_schema", "query_documents(raw)", "deploy_schema (tylko typ w prywatnym zbiorze)", "create_documents", "publish_documents", "patch_documents + publish_documents", "patch_documents + publish_documents"],
+  "odczyty": [
+    {"perspective":"published","cena":119,"_rev":"QQmbUf37pc8wPpLeHg5nsz","_updatedAt":"2026-12-04T13:16:11Z"},
+    {"perspective":"published","cena":129,"_rev":"t2BkKooJq4RkSXi9wIjfc6","_updatedAt":"2026-12-04T13:17:27Z"},
+    {"perspective":"published","cena":119,"_rev":"NK8fwzILsijQyp2ey2yIyW","_updatedAt":"2026-12-04T13:17:40Z"}
+  ],
+  "kontrolaSzkicu": "Przed drugą publikacją: szkic 129, dokument opublikowany nadal 119. Każda publikacja była zabezpieczona odczytaną rewizją szkicu.",
+  "przeglądarka": "Nie uczestniczyła w tym przebiegu MCP. Zrzuty w local dotyczą wyłącznie pliku przykładowego.",
+  "stan": "W prywatnym zbiorze opublikowano i odczytano na koniec 119 zł. W production brak operacji zapisu. Brak nowego tokena i wdrożenia strony."
+}

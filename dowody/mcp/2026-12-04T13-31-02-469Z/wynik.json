@@ -1,0 +1,44 @@
+{
+  "start": "2026-12-04T13:31:02.469Z",
+  "tryb": "mcp",
+  "sha256Przed": "bf0e534856635d92f5a8a754ddf8c6cee2152a350b351478d68f5e71404d89f4",
+  "przebiegi": [
+    {
+      "źródło": "Sanity · dokument opublikowany",
+      "kroki": [
+        {
+          "czynność": "01-wejscie-119",
+          "cena": 119,
+          "http": 200,
+          "zrzut": "01-wejscie-119.png"
+        },
+        {
+          "czynność": "02-refresh-129",
+          "cena": 129,
+          "http": 200,
+          "zrzut": "02-refresh-129.png"
+        },
+        {
+          "czynność": "03-refresh-119",
+          "cena": 119,
+          "http": 200,
+          "zrzut": "03-refresh-119.png"
+        }
+      ],
+      "zmianyŹródła": [
+        129,
+        119
+      ],
+      "serwerZamknięty": true,
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "odczytyAPI": 3
+    }
+  ],
+  "przeglądarka": "Chromium 156.0.8078.4",
+  "sha256Po": "bf0e534856635d92f5a8a754ddf8c6cee2152a350b351478d68f5e71404d89f4",
+  "wynik": "OK",
+  "koniec": "2026-12-04T13:31:48.974Z"
+}

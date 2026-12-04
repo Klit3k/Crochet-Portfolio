@@ -1,0 +1,121 @@
+{
+  "projectId": "4215nmpp",
+  "dataset": "crochet-demo",
+  "pid": 235116,
+  "appUrl": "http://127.0.0.1:4173",
+  "transport": "Real Sanity MCP query_documents, via test-only loopback queue and server-side fetch substitution. No direct Content Lake bearer token tested.",
+  "reads": [
+    {
+      "id": "5f2fa4be-580b-49a6-a269-be735ba7e538",
+      "stage": "baseline-page",
+      "at": "2026-12-04T13:43:47.486Z",
+      "apiPath": "/v2025-02-19/data/query/crochet-demo",
+      "request": {
+        "projectId": "4215nmpp",
+        "dataset": "crochet-demo",
+        "query": "*[_type == $type] | order(_createdAt asc, _id asc){_id,title,price}",
+        "params": {
+          "type": "crochetPortfolioDemo"
+        },
+        "perspective": "published"
+      },
+      "respondedAt": "2026-12-04T13:43:47.790Z",
+      "result": [
+        {
+          "_id": "crochet-portfolio.demo.oat-scarf.v1",
+          "price": 119,
+          "title": "Szalik w kolorze owsa"
+        }
+      ]
+    },
+    {
+      "id": "2be17d59-b38c-47dd-a65c-74bedc056714",
+      "stage": "reload-page",
+      "at": "2026-12-04T13:44:20.411Z",
+      "apiPath": "/v2025-02-19/data/query/crochet-demo",
+      "request": {
+        "projectId": "4215nmpp",
+        "dataset": "crochet-demo",
+        "query": "*[_type == $type] | order(_createdAt asc, _id asc){_id,title,price}",
+        "params": {
+          "type": "crochetPortfolioDemo"
+        },
+        "perspective": "published"
+      },
+      "respondedAt": "2026-12-04T13:44:20.685Z",
+      "result": [
+        {
+          "_id": "crochet-portfolio.demo.oat-scarf.v1",
+          "price": 119,
+          "title": "Szalik w kolorze owsa"
+        },
+        {
+          "_id": "428a3b9c-cc64-4ad2-8509-51bf9c73003f",
+          "price": 89,
+          "title": "Czapka w kolorze wrzosu"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "step": "baseline-page",
+      "at": "2026-12-04T13:43:48.039Z",
+      "screenshot": "01-jedna-karta-szkic-ukryty.png",
+      "titles": [
+        "Szalik w kolorze owsa 119 zł"
+      ],
+      "images": [
+        {
+          "src": "/szalik.svg",
+          "width": 640
+        }
+      ],
+      "api": "http://127.0.0.1:4173/api/projects",
+      "http": 200,
+      "cache": "no-store",
+      "mcpReads": [
+        "5f2fa4be-580b-49a6-a269-be735ba7e538"
+      ]
+    },
+    {
+      "step": "reload-page",
+      "at": "2026-12-04T13:44:20.880Z",
+      "screenshot": "02-dwie-karty-po-publikacji.png",
+      "titles": [
+        "Szalik w kolorze owsa 119 zł",
+        "Czapka w kolorze wrzosu 89 zł"
+      ],
+      "images": [
+        {
+          "src": "/szalik.svg",
+          "width": 640
+        },
+        {
+          "src": "/wloczka.svg",
+          "width": 640
+        }
+      ],
+      "api": "http://127.0.0.1:4173/api/projects",
+      "http": 200,
+      "cache": "no-store",
+      "mcpReads": [
+        "2be17d59-b38c-47dd-a65c-74bedc056714"
+      ]
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 664
+  },
+  "browser": "Chromium 156.0.8078.4",
+  "bundleBefore": "6ec72e46665a3fd664f52895df6b6a4669522722d2544d0d8199e8b352cbc362",
+  "publication": {
+    "id": "428a3b9c-cc64-4ad2-8509-51bf9c73003f",
+    "rev": "t2BkKooJq4RkSXi9wIz0UI",
+    "at": "2026-12-04T13:44:00Z",
+    "previousDraftRev": "t2BkKooJq4RkSXi9wIx7Ri"
+  },
+  "bundleAfter": "6ec72e46665a3fd664f52895df6b6a4669522722d2544d0d8199e8b352cbc362",
+  "state": "reload-ok"
+}

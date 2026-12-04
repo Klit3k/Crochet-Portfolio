@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470" role="img" aria-labelledby="title">
+  <title id="title">Ilustracja zastępcza: motek i szydełko</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a29180" opacity=".28"/></pattern>
+    <clipPath id="ball"><ellipse cx="321" cy="236" rx="115" ry="95" transform="rotate(-17 321 236)"/></clipPath>
+  </defs>
+  <rect width="640" height="470" fill="#ebdac8"/><rect width="640" height="470" fill="url(#grid)"/>
+  <path d="M203 324 418 115q10-10 15-6t-2 12" stroke="#806742" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M338 309c-4 23 35 26 65 11s66-15 69-2-26 20-40 12" fill="none" stroke="#a96554" stroke-width="5" stroke-linecap="round"/>
+  <g clip-path="url(#ball)">
+    <rect x="195" y="126" width="250" height="217" fill="#b97864"/>
+    <g fill="none" stroke="#e9b69b" stroke-width="5">
+      <path d="M192 207q42 58 135 121m-137-137q46 60 158 142m-158-161q69 79 183 163m-172-174q73 83 202 171m-177-179q70 83 191 160m-166-167q72 77 176 140m-154-146q65 67 161 124m-138-128q62 62 146 108"/>
+      <path d="M170 287q70-93 178-136m-175 153q79-104 200-154m-188 166q90-114 212-163m-196 174q82-108 214-167" stroke="#814d42"/>
+    </g>
+  </g>
+</svg>

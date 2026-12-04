@@ -1,0 +1,16 @@
+{
+  "projekt": "4215nmpp",
+  "zbiór": "crochet-demo",
+  "aclModeZListDatasets": "private",
+  "id": "crochet-portfolio.demo.oat-scarf.v1",
+  "typ": "crochetPortfolioDemo",
+  "zapisy": "Sanity MCP, warunkowe patch_documents i publish_documents po zrzucie poprzedniej ceny",
+  "odczytPrzeglądarki": "Angular → /api/product → bezpośrednie Content Lake API z perspective=published i cache=no-store",
+  "chronologiaUTC": [
+    {"cena": 119, "_rev": "NK8fwzILsijQyp2ey2yIyW", "zrzut": "01-wejscie-119.png", "zapisanoPNG": "2026-12-04T13:31:03.3137108Z"},
+    {"cena": 129, "_revSzkicu": "NK8fwzILsijQyp2ey33sca", "_rev": "NK8fwzILsijQyp2ey33spy", "_updatedAt": "2026-12-04T13:31:24Z", "zrzut": "02-refresh-129.png", "zapisanoPNG": "2026-12-04T13:31:26.1541010Z"},
+    {"cena": 119, "_revSzkicu": "t2BkKooJq4RkSXi9wIsnI6", "_rev": "NK8fwzILsijQyp2ey341LQ", "_updatedAt": "2026-12-04T13:31:46Z", "zrzut": "03-refresh-119.png", "zapisanoPNG": "2026-12-04T13:31:48.9136276Z"}
+  ],
+  "wynikPrzeglądarki": "wynik.json",
+  "stanKońcowy": "119 zł w published. Bez interwencji w production, kompilacji, wdrożenia lub wystawienia tokena."
+}

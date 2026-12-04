@@ -1,0 +1,74 @@
+{
+  "start": "2026-12-04T13:04:03.794Z",
+  "tryb": "local",
+  "sha256Przed": "bf0e534856635d92f5a8a754ddf8c6cee2152a350b351478d68f5e71404d89f4",
+  "przebiegi": [
+    {
+      "źródło": "lokalny plik przykładowy",
+      "kroki": [
+        {
+          "czynność": "01-wejscie-119",
+          "cena": 119,
+          "http": 200,
+          "zrzut": "01-wejscie-119.png"
+        },
+        {
+          "czynność": "02-refresh-129",
+          "cena": 129,
+          "http": 200,
+          "zrzut": "02-refresh-129.png"
+        },
+        {
+          "czynność": "03-refresh-119",
+          "cena": 119,
+          "http": 200,
+          "zrzut": "03-refresh-119.png"
+        }
+      ],
+      "zmianyŹródła": [
+        129,
+        119
+      ],
+      "serwerZamknięty": true,
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "odczytyAPI": 3
+    },
+    {
+      "źródło": "lokalna symulacja API Sanity",
+      "kroki": [
+        {
+          "czynność": "01-wejscie-119",
+          "cena": 119,
+          "http": 200
+        },
+        {
+          "czynność": "02-refresh-129",
+          "cena": 129,
+          "http": 200
+        },
+        {
+          "czynność": "03-refresh-119",
+          "cena": 119,
+          "http": 200
+        }
+      ],
+      "zmianyŹródła": [
+        129,
+        119
+      ],
+      "serwerZamknięty": true,
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "odczytyAPI": 3
+    }
+  ],
+  "przeglądarka": "Chromium 156.0.8078.4",
+  "sha256Po": "bf0e534856635d92f5a8a754ddf8c6cee2152a350b351478d68f5e71404d89f4",
+  "wynik": "OK",
+  "koniec": "2026-12-04T13:04:05.599Z"
+}

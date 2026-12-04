@@ -1,0 +1,103 @@
+{
+  "źródło": "Symulacja odpowiedzi Content Lake w pamięci, prawdziwy serwer i aplikacja Angular",
+  "kroki": [
+    {
+      "test": "0 publikacji: tylko szkic, wersja przyszła i inny typ",
+      "zrzut": "01-pusto.png"
+    },
+    {
+      "test": "1 publikacja: nie widać drugiej pracy w szkicu ani nieopublikowanej zmiany pierwszej",
+      "zrzut": "02-jedna.png"
+    },
+    {
+      "test": "Kliknięcie karty i odświeżenie jej bezpośredniego URL",
+      "zrzut": "03-szczegoly.png"
+    },
+    {
+      "test": "Zwykły reload po publikacji: 2 karty, druga bez ceny i demoOwner, obie z ilustracją",
+      "zrzut": "04-dwie.png"
+    },
+    {
+      "test": "Nowa karta przeglądarki; dwa identyczne tytuły; dawny URL po zmianie nazwy prowadzi do właściwej pracy; cena 0 zł odróżniona od braku ceny"
+    },
+    {
+      "test": "Awaria API: komunikat błędu i możliwość ponowienia zamiast pustej listy",
+      "zrzut": "05-blad.png"
+    },
+    {
+      "test": "Ponowienie po awarii; brak poziomego przewijania przy 320 px; zgodność GET /api/product; wyłącznie żądania lokalne, bez Authorization w przeglądarce"
+    }
+  ],
+  "http": [
+    {
+      "url": "/api/projects",
+      "status": 200,
+      "cache": "no-store"
+    },
+    {
+      "url": "/api/projects/etui-na-szydelka~abc-234",
+      "status": 404,
+      "cache": "no-store"
+    },
+    {
+      "url": "/api/projects",
+      "status": 200,
+      "cache": "no-store"
+    },
+    {
+      "url": "/api/projects/szalik-w-kolorze-owsa~crochet-portfolio.demo.oat-scarf.v1",
+      "status": 200,
+      "cache": "no-store"
+    },
+    {
+      "url": "/api/projects/szalik-w-kolorze-owsa~crochet-portfolio.demo.oat-scarf.v1",
+      "status": 200,
+      "cache": "no-store"
+    },
+    {
+      "url": "/api/projects",
+      "status": 200,
+      "cache": "no-store"
+    },
+    {
+      "url": "/api/projects",
+      "status": 200,
+      "cache": "no-store"
+    },
+    {
+      "url": "/api/projects/etui-na-szydelka~abc-234",
+      "status": 200,
+      "cache": "no-store"
+    },
+    {
+      "url": "/api/projects",
+      "status": 200,
+      "cache": "no-store"
+    },
+    {
+      "url": "/api/projects/etui-na-szydelka~abc-234",
+      "status": 200,
+      "cache": "no-store"
+    },
+    {
+      "url": "/api/projects",
+      "status": 503,
+      "cache": "no-store"
+    },
+    {
+      "url": "/api/projects",
+      "status": 200,
+      "cache": "no-store"
+    }
+  ],
+  "sha256Przed": "6ec72e46665a3fd664f52895df6b6a4669522722d2544d0d8199e8b352cbc362",
+  "przeglądarka": "Chromium 156.0.8078.4",
+  "viewport": {
+    "width": 390,
+    "height": 664
+  },
+  "sha256Po": "6ec72e46665a3fd664f52895df6b6a4669522722d2544d0d8199e8b352cbc362",
+  "wynik": "OK",
+  "zamknięto": true,
+  "dataUTC": "2026-12-04T13:44:24.631Z"
+}

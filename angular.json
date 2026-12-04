@@ -1,0 +1,56 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {"analytics": false},
+  "projects": {
+    "portfolio": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src/portfolio",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/portfolio/main.ts",
+            "index": "src/portfolio/index.html",
+            "tsConfig": "tsconfig.app.json",
+            "outputPath": {"base": "dist/pages", "browser": ""},
+            "baseHref": "./",
+            "assets": [{"glob": "wloczka.svg", "input": "public", "output": "assets"}],
+            "styles": ["public/styl.css", "src/portfolio/portfolio.css"]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all",
+              "budgets": [{"type": "initial", "maximumWarning": "400kB", "maximumError": "600kB"}]
+            },
+            "preview": {
+              "outputPath": {"base": "dist/pages-preview", "browser": ""},
+              "fileReplacements": [{
+                "replace": "src/portfolio/projects/project-data.ts",
+                "with": "src/portfolio/projects/project-data.preview.ts"
+              }],
+              "assets": [
+                {"glob": "szalik.svg", "input": "public", "output": "assets"},
+                {"glob": "wloczka.svg", "input": "public", "output": "assets"}
+              ]
+            },
+            "development": {"optimization": false, "sourceMap": true, "extractLicenses": false}
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "development": {
+              "buildTarget": "portfolio:build:development",
+              "proxyConfig": "scripts/sanity-proxy.cjs"
+            },
+            "preview": {"buildTarget": "portfolio:build:development,preview"}
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  }
+}

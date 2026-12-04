@@ -1,0 +1,59 @@
+name: Publikacja podglądu na GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      visibility:
+        description: Oczekiwana widoczność witryny Pages (repozytorium musi być prywatne)
+        type: choice
+        required: true
+        default: private
+        options: [private, public]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:preview
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:preview
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/pages-preview
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Sprawdź widoczność repozytorium i witryny
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.visibility }}
+        run: |
+          set -eu
+          repo=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)
+          test "$repo" = private || { echo 'Repozytorium musi być prywatne.' >&2; exit 1; }
+          site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq 'if .build_type == "workflow" and .public == false then "private" elif .build_type == "workflow" and .public == true then "public" else "unknown" end')
+          test "$site" = "$EXPECTED" || { echo 'Sprawdź widoczność Pages i źródło GitHub Actions.' >&2; exit 1; }
+      - id: deployment
+        uses: actions/deploy-pages@v4
