@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       visibility:
-        description: Oczekiwana widoczność witryny Pages (repozytorium musi być prywatne)
+        description: Oczekiwana widoczność witryny Pages
         type: choice
         required: true
         default: private
@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == github.event.repository.default_branch && (github.event.repository.private || (github.repository == 'Klit3k/Crochet-Portfolio' && inputs.visibility == 'public'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -52,7 +52,10 @@ jobs:
         run: |
           set -eu
           repo=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)
-          test "$repo" = private || { echo 'Repozytorium musi być prywatne.' >&2; exit 1; }
+          case "$repo:$GITHUB_REPOSITORY:$EXPECTED" in
+            private:*|public:Klit3k/Crochet-Portfolio:public) ;;
+            *) echo 'Widoczność repozytorium nie jest dopuszczona dla tego podglądu.' >&2; exit 1 ;;
+          esac
           site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq 'if .build_type == "workflow" and .public == false then "private" elif .build_type == "workflow" and .public == true then "public" else "unknown" end')
           test "$site" = "$EXPECTED" || { echo 'Sprawdź widoczność Pages i źródło GitHub Actions.' >&2; exit 1; }
       - id: deployment

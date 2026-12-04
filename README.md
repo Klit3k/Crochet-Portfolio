@@ -1,6 +1,6 @@
 # Pracownia splotu
 
-Podgląd na **GitHub Pages** pokazuje dwie fikcyjne prace: **Szalik w kolorze owsa** (119 zł) i **Czapkę w kolorze wrzosu** (89 zł). To statyczna wersja opublikowanych kart, z lokalnymi ilustracjami, opisami i składem. Działa bez serwera API, sesji Sanity i tokenów. [Zrzut katalogu po publikacji drugiej pracy](dowody/katalog-sanity/02-dwie-karty-po-publikacji.png) można też obejrzeć bezpośrednio w prywatnym repozytorium.
+[Otwórz podgląd na GitHub Pages](https://klit3k.github.io/Crochet-Portfolio/). Katalog pokazuje dwie fikcyjne prace: **Szalik w kolorze owsa** (119 zł) i **Czapkę w kolorze wrzosu** (89 zł). To statyczna wersja opublikowanych kart, z lokalnymi ilustracjami, opisami i składem. Działa bez serwera API, sesji Sanity i tokenów. [Zrzut katalogu po publikacji drugiej pracy](dowody/katalog-sanity/02-dwie-karty-po-publikacji.png) można też obejrzeć bezpośrednio w repozytorium.
 
 ## Podgląd bez GitHub Pages
 
@@ -30,9 +30,9 @@ npm --prefix studio run dev
 
 Na Windows, po instalacji zależności Studio, skrótem jest `.\demo.cmd start-studio`. Otwórz `http://localhost:3333` i zaloguj się kontem z prawem edycji zbioru. Origin **Studio** wymaga `Allow credentials` (w tym projekcie `http://localhost:3333` jest już dodany). Wybierz **Praca szydełkowa → nowy dokument**, wpisz nazwę i kliknij **Publish**. Możesz dodać zdjęcie z opisem dla czytników ekranu, opis pracy, skład i cenę. Bez zdjęcia pojawi się lokalna ilustracja; puste pole ceny ją ukrywa, a `0` pokazuje `0 zł`. Szkice nie trafiają do portfolio. Samo uruchomienie lub zbudowanie Studio nie tworzy ani nie publikuje dokumentów.
 
-## Udostępnienie podglądu z prywatnego repozytorium
+## Udostępnienie podglądu na Pages
 
-1. Sprawdź **Settings → Pages** w **prywatnym** repozytorium. GitHub Pro, Team i Enterprise Cloud obsługują Pages z prywatnych repozytoriów. [Prywatną widoczność samej witryny](https://docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site) oferuje organizacja Enterprise Cloud. Jeśli jest niedostępna, publicznie może być widoczny wyłącznie statyczny pokaz fikcyjnych prac. Free nie obsługuje Pages z prywatnego repozytorium; sam push nadal pozwala osobom z dostępem obejrzeć powyższy zrzut.
+1. W `Klit3k/Crochet-Portfolio` właściciel udostępnił repozytorium publicznie; wybierz publiczną widoczność witryny. Publikowany katalog to tylko statyczny pokaz fikcyjnych prac. Zbiór Sanity `crochet-demo` pozostaje prywatny. W prywatnych repozytoriach dostępność Pages zależy od planu, a [prywatna widoczność samej witryny](https://docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site) wymaga organizacji Enterprise Cloud.
 2. W **Settings → Pages → Build and deployment → Source** wybierz **GitHub Actions**. Nie wybieraj gałęzi jako źródła i nie zmieniaj widoczności repozytorium ani zbioru danych. W tym wariancie nie trzeba konfigurować Sanity, CORS ani sekretów na GitHub.
 3. Na domyślnej gałęzi wybierz **Actions → Publikacja podglądu na GitHub Pages → Run workflow**. Wskaż oczekiwaną widoczność samej witryny (`private` lub `public`). [Workflow](.github/workflows/pages.yml) buduje i testuje wyłącznie `dist/pages-preview/`, sprawdza widoczność repozytorium i ustawienia Pages, a następnie wysyła ten artefakt do publikacji. Push kodu nie uruchamia wdrożenia. Źródła, mapy źródłowe, Studio, raporty i zrzuty pozostają poza artefaktem.
 4. Otwórz adres HTTPS z **Settings → Pages → Visit site** lub przy zadaniu `deploy`. Linki w formacie `…/#/projekty/szalik-w-kolorze-owsa` działają także po odświeżeniu i pod podścieżką repozytorium. Publiczną witrynę można sprawdzić poleceniem `npm run test:preview -- --url=https://ADRES-WITRYNY/`.
